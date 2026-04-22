@@ -1,0 +1,25 @@
+<?php
+// --- CONFIG HYBRID (XAMPP + PODMAN) ---
+// Default buat XAMPP (Windows Kantor)
+$host = 'localhost'; 
+$user = 'root';
+$pass = ''; 
+$db   = 'kasir_dandy'; // Pastikan nama DB bener
+
+// Cek kalau lagi jalan di Podman (Rumah)
+if (file_exists('/.dockerenv') || getenv('container') === 'podman') {
+    $host = 'db';      // Nama service di compose.yaml
+    $pass = 'root';    // Password database di Podman
+}
+
+// Eksekusi Koneksi
+$conn = mysqli_connect($host, $user, $pass, $db);
+
+// Cek Error
+if (mysqli_connect_errno()) {
+    echo "Gagal konek database: " . mysqli_connect_error();
+    // Kasih hint biar tau lagi connect kemana
+    echo "<br>Host saat ini: $host (Cek config.php)";
+    exit();
+}
+?>
